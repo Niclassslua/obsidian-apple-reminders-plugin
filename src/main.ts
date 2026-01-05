@@ -64,10 +64,13 @@ export default class AppleRemindersPlugin extends Plugin {
 						lE.reminders = reminders;
 						lE.listMeta = listData;
 						lE.customReminders = customReminders;
+						lE.errorMessage = undefined;
 						// console.log({ listData, reminders, customReminders });
 
 					}
-				)
+				).catch((error) => {
+					lE.errorMessage = error.message || "Failed to fetch reminders";
+				})
 			});
 
 			this.elementRegister[src.trim()] = {
@@ -81,10 +84,13 @@ export default class AppleRemindersPlugin extends Plugin {
 					lE.reminders = reminders;
 					lE.listMeta = listData;
 					lE.customReminders = customReminders;
+					lE.errorMessage = undefined;
 					// console.log({ listData, reminders, customReminders });
 
 				}
-			)
+			).catch((error) => {
+				lE.errorMessage = error.message || "Failed to fetch reminders";
+			})
 
 			el.appendChild(lE);
 		})

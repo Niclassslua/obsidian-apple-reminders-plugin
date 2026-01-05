@@ -1,1 +1,1 @@
-export const APPLE_DATE_FORMAT = "dddd, DD MMMM at H:m:ss";
+export const APPLE_DATE_FORMAT = "dddd, MMMM D, YYYY at h:mm:ss A";

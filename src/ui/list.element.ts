@@ -15,6 +15,7 @@ export class ListElement extends LitElement {
 	@property() reminders: ReminderModel[] = [];
 	@property() customReminders: ReminderModel[] = [];
 	@property() listMeta: ListModel;
+	@property() errorMessage: string | undefined;
 
 	@property() fileName: string | undefined;
 
@@ -54,9 +55,13 @@ export class ListElement extends LitElement {
 				this.reminders = reminders;
 				this.listMeta = listData;
 				this.customReminders = customReminders;
+				this.errorMessage = undefined;
 				this.refreshDisabled = false;
 			}
-		)
+		).catch((error) => {
+			this.errorMessage = error.message || "Failed to fetch reminders";
+			this.refreshDisabled = false;
+		})
 	}
 
 	render() {
@@ -68,7 +73,12 @@ export class ListElement extends LitElement {
 						style="color: ${this.listMeta?.color}">${(!this.listMeta?.name) ? this.spec?.list : this.listMeta.name}</span>
 				</h2>
 
-				${(this.listMeta) ? html`
+				${(this.errorMessage) ? html`
+					<div style="color: var(--text-error); padding: 1rem 0;">
+						<strong>Error:</strong> ${this.errorMessage}
+					</div>
+				`
+				: (this.listMeta) ? html`
 					<span class="apple-list-reminders">
 						${(this.elements.length > 0) ? this.elements : html`<small style="padding-bottom: 1rem;">No reminders found</small>`}
 					</span>
@@ -77,7 +87,7 @@ export class ListElement extends LitElement {
 				: this.loadingBar
 			}
 				<br />
-				<button @click="${this.refresh}" ?disabled="${this.refreshDisabled}">Refresh</button>
+				<button @click="${this.refresh}" ?disabled="${this.refreshDisabled || this.errorMessage}">Refresh</button>
 				<hr class="apple-list-bottom-rule" />
 			</div>
 		`;

@@ -17,29 +17,33 @@ export const RemindersDataService = (function () {
 
     const getList = async (list_name: ListModel["name"]): Promise<ListModel> => {
         logger("Looking for " + list_name)
-        let ret = <ListModel>await executor(
-            `tell application "Reminders"
-                        try
-                            return properties of list list_name
-                        on error
-                            set lis to make new list
-                            set name of lis to list_name
-                            return properties of lis
-                        end try
-                    end tell`,
-            { list_name }
-        );
 
-        logger("Done", 3000)
-        return ret;
+        // Try to get the list directly (works for regular lists only, not custom smart lists)
+        try {
+            let ret = <ListModel>await executor(
+                `tell application "Reminders"
+                    return properties of list list_name
+                end tell`,
+                { list_name }
+            );
+            logger("Done", 3000)
+            return ret;
+        } catch (error) {
+            // List doesn't exist or is a custom smart list (not accessible via AppleScript)
+            logger("Error: List not found", 3000)
+            throw new Error(`List "${list_name}" not found. It may be a custom smart list, which is not accessible via AppleScript.`);
+        }
     };
     const getReminders = async (list_name: ListModel["name"], filters: FilterModel[] | undefined): Promise<ReminderModel[]> => {
         logger("Getting reminders in " + list_name)
         let x = await executor(
-            `tell list list_name in application "Reminders"
-                        set buffer to ((current date) - hours * 1)
-                        return properties of reminders whose completion date comes after buffer or completed is false	
-                    end tell`,
+            `tell application "Reminders"
+                set buffer to ((current date) - hours * 1)
+                set targetList to list list_name
+                tell targetList
+                    return properties of reminders whose completion date comes after buffer or completed is false
+                end tell
+            end tell`,
             { list_name }
         );
         logger("Done", 3000)
@@ -52,14 +56,17 @@ export const RemindersDataService = (function () {
     };
     const getOrCreateReminder = async (list_name: ListModel["name"], reminder_name: ReminderModel["name"]): Promise<ReminderModel> => {
         logger("Looking for " + reminder_name + " in " + list_name + " before attempting to create")
-        let ret = <ReminderModel> await executor(`tell list list_name in application "Reminders"
-                                    try
-                                        return properties of reminder reminder_name
-                                    on error
-                                        set rem to make new reminder
-                                        set name of rem to reminder_name
-                                        return properties of rem
-                                    end try
+        let ret = <ReminderModel> await executor(`tell application "Reminders"
+                                    set targetList to list list_name
+                                    tell targetList
+                                        try
+                                            return properties of reminder reminder_name
+                                        on error
+                                            set rem to make new reminder
+                                            set name of rem to reminder_name
+                                            return properties of rem
+                                        end try
+                                    end tell
                                 end tell`,
             { list_name, reminder_name });
         return ret;
@@ -68,10 +75,13 @@ export const RemindersDataService = (function () {
     const toggleReminderDoneStatus = async (list_name: ListModel["name"], reminder_name: ReminderModel["name"]): Promise<ReminderModel> => {
 
         logger("Toggling Reminder: " + reminder_name + " in list " + list_name)
-        let ret = <ReminderModel>await executor(`tell list list_name in application "Reminders"
-                                    set rem to reminder reminder_name
-                                    set completed in rem to not completed in rem
-                                    return properties of rem
+        let ret = <ReminderModel>await executor(`tell application "Reminders"
+                                    set targetList to list list_name
+                                    tell targetList
+                                        set rem to reminder reminder_name
+                                        set completed in rem to not completed in rem
+                                        return properties of rem
+                                    end tell
                                 end tell`,
             { list_name, reminder_name });
         logger("Done", 3000);
