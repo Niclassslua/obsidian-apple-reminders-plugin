@@ -1,7 +1,7 @@
 {
     "id": "obsidian-apple-reminders-plugin",
     "name": "Apple Reminders",
-    "description": "Plugin to integrate Apple Reminders into Obsidian",
+    "description": "Fast, local Apple Reminders integration for Obsidian with an optional native Swift helper",
     "isDesktopOnly": true,
     "js": "main.js",
 	"version": "2.0.0",

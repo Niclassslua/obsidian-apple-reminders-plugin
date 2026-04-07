@@ -23,7 +23,9 @@ v0.2:
 
 # Requirements
 
-This plugin uses apple script to sync so it will only work on an Apple Device.
+This plugin is **macOS desktop only** (`isDesktopOnly: true`). It uses AppleScript or an optional native Swift helper to communicate with Apple Reminders.
+
+> **Privacy**: All Reminders data stays on your Mac. The plugin makes no network requests and sends no telemetry. Caching (when enabled) is stored inside your vault and never leaves it. The optional native helper reads Reminders via macOS EventKit APIs and writes nothing to disk.
 
 # Installation Instructions
 
@@ -98,6 +100,40 @@ The filter will be replaced by the Title of the Note. This has a caveat that if 
 # Additional Notes
 
 The blocks sync every few minute. The sync time can be set in the plugin settings.
+
+# Native Helper (optional, faster backend)
+
+By default the plugin uses AppleScript which can be slow (10-25 s) on large collections. You can optionally install a small Swift CLI tool that talks to Reminders directly via EventKit, reducing fetch times to under 2 seconds.
+
+**Reminder order in the sidebar:** The Reminders app can sort lists manually or by due date, priority, and so on. Apple’s EventKit APIs do not expose the exact same ordering as the Reminders window for every sort mode (especially manual drag-and-drop order). The native helper lists incomplete reminders in EventKit’s iteration order, which may differ from what you see in Reminders. After editing reminders outside Obsidian, use **Refresh** or **Full sync** so the plugin reloads data; with **full** cache mode, those actions bypass the cached reminder list for the current list so reordering and other edits are reflected.
+
+**Quick install:**
+
+1. Download the `ar-reminders-helper` binary from the [GitHub Releases](https://github.com/urishiraval/obsidian-apple-reminders-plugin/releases) page.
+2. Place it into `.obsidian/plugins/obsidian-apple-reminders-plugin/bin/` inside your vault (or into `~/Library/Application Support/obsidian-apple-reminders-plugin/`).
+3. Make it executable: `chmod +x <path>/ar-reminders-helper`
+4. In the plugin settings, the status should show "Installed". Set **Backend mode** to "Automatic" or "Native helper".
+
+**Removal:** You can remove the helper from the plugin settings (under **Cleanup**) or simply delete the binary file. The plugin falls back to AppleScript automatically.
+
+For full details (building from source, troubleshooting, security) see [NATIVE_HELPER.md](NATIVE_HELPER.md).
+
+# macOS Permissions & Automation
+
+This plugin uses AppleScript to talk to the Reminders app. macOS may ask you to grant permission for Obsidian to control Reminders.
+
+If you see an error like:
+
+- `No permission to access Reminders. Check macOS Settings → Privacy & Security → Automation and allow Obsidian to control Reminders.`
+
+then:
+
+1. Open **System Settings → Privacy & Security → Automation**.
+2. Find **Obsidian** in the list.
+3. Make sure **Reminders** is enabled for Obsidian.
+4. Restart Obsidian and try again.
+
+If you previously used another Apple Reminders plugin, the same Automation entry is reused. If things still seem stuck, try toggling the Obsidian → Reminders checkbox off and on again, then restart Obsidian.
 
 # Objectives
 

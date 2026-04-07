@@ -1,4 +1,1152 @@
-/* Sets all the text color to red! */
-body {
-    color: red;
+/* ══════════════════════════════════════════════════
+   Apple Reminders — Native View
+   ══════════════════════════════════════════════════ */
+
+.ar-apple-wrapper {
+	padding: 0 !important;
+	height: 100%;
+	overflow: hidden;
 }
+
+.ar-apple-root {
+	--ar-sidebar-bg: #1c1c1e;
+	--ar-content-bg: #2c2c2e;
+	--ar-card-bg: #2c2c2e;
+	--ar-row-hover: rgba(255, 255, 255, 0.06);
+	--ar-row-active: #3a3a5c;
+	--ar-text-primary: #e5e5ea;
+	--ar-text-secondary: #98989f;
+	--ar-text-tertiary: #636366;
+	--ar-divider: rgba(255, 255, 255, 0.08);
+	--ar-checkbox-border: rgba(255, 255, 255, 0.25);
+	--ar-prio-high: #ff453a;
+	--ar-prio-medium: #ff9f0a;
+	--ar-prio-low: #0a84ff;
+	--ar-blue: #0a84ff;
+	--ar-red: #ff453a;
+	--ar-orange: #ff9f0a;
+	--ar-gray: #636366;
+
+	display: flex;
+	height: 100%;
+	background: var(--ar-content-bg);
+	color: var(--ar-text-primary);
+	font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+	overflow: hidden;
+}
+
+/* ── Layout modes ── */
+
+.ar-apple-root.ar-wide .ar-apple-sidebar {
+	width: 260px;
+	min-width: 220px;
+	flex-shrink: 0;
+}
+
+.ar-apple-root.ar-wide .ar-apple-content {
+	flex: 1;
+	min-width: 0;
+}
+
+.ar-apple-root.ar-wide .ar-back-btn {
+	display: none;
+}
+
+.ar-apple-root.ar-narrow .ar-apple-sidebar,
+.ar-apple-root.ar-narrow .ar-apple-content {
+	width: 100%;
+	flex-shrink: 0;
+}
+
+.ar-apple-root.ar-narrow .ar-back-btn {
+	display: flex;
+}
+
+/* ── Sidebar ── */
+
+.ar-apple-sidebar {
+	background: var(--ar-sidebar-bg);
+	display: flex;
+	flex-direction: column;
+	overflow-y: auto;
+	overflow-x: hidden;
+	padding: 12px;
+	gap: 6px;
+	border-right: 1px solid var(--ar-divider);
+}
+
+/* Smart list grid */
+.ar-smart-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.ar-smart-card {
+	background: var(--ar-card-bg);
+	border-radius: 12px;
+	padding: 10px 12px;
+	cursor: default;
+	user-select: none;
+	transition: background 0.15s;
+}
+
+.ar-smart-card:hover {
+	background: #363638;
+}
+
+.ar-smart-card-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 4px;
+}
+
+.ar-smart-icon-circle {
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.ar-smart-icon-circle svg {
+	width: 14px;
+	height: 14px;
+	color: #fff;
+}
+
+.ar-smart-blue .ar-smart-icon-circle {
+	background: var(--ar-blue);
+}
+
+.ar-smart-red .ar-smart-icon-circle {
+	background: var(--ar-red);
+}
+
+.ar-smart-orange .ar-smart-icon-circle {
+	background: var(--ar-orange);
+}
+
+.ar-smart-gray .ar-smart-icon-circle {
+	background: var(--ar-gray);
+}
+
+.ar-smart-count {
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--ar-text-primary);
+}
+
+.ar-smart-label {
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--ar-text-secondary);
+	letter-spacing: 0.02em;
+}
+
+/* Completed card spans full width */
+.ar-smart-card:nth-child(5) {
+	grid-column: 1 / -1;
+}
+
+/* Lists section */
+.ar-lists-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 6px;
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--ar-text-secondary);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	padding: 8px 4px 4px;
+}
+
+.ar-lists-scroll {
+	flex: 1;
+	overflow-y: auto;
+	min-height: 0;
+}
+
+.ar-list-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 7px 8px;
+	border-radius: 8px;
+	cursor: pointer;
+	user-select: none;
+	transition: background 0.12s;
+}
+
+.ar-list-row:hover {
+	background: var(--ar-row-hover);
+}
+
+.ar-list-row.ar-active {
+	background: var(--ar-row-active);
+}
+
+.ar-list-icon {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	flex-shrink: 0;
+	background: var(--ar-gray);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #fff;
+	transition: opacity 0.2s ease;
+}
+
+.ar-list-icon svg {
+	width: 18px;
+	height: 18px;
+}
+
+.ar-list-name {
+	flex: 1;
+	font-size: 13px;
+	font-weight: 400;
+	color: var(--ar-text-primary);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ar-list-right {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.ar-list-count {
+	font-size: 13px;
+	font-weight: 400;
+	color: var(--ar-text-secondary);
+	flex-shrink: 0;
+}
+
+/* Per-list sync indicators */
+.ar-list-sync-indicator,
+.ar-header-sync-indicator {
+	width: 14px;
+	height: 14px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	pointer-events: none;
+}
+
+.ar-list-sync-indicator.ar-syncing-active,
+.ar-header-sync-indicator.ar-syncing-active {
+	opacity: 1;
+}
+
+.ar-mini-spinner {
+	width: 10px;
+	height: 10px;
+	border: 1.5px solid rgba(255, 255, 255, 0.08);
+	border-top-color: var(--ar-text-secondary);
+	border-radius: 50%;
+	animation: ar-spin 0.8s linear infinite;
+}
+
+.ar-header-sync-indicator {
+	width: 18px;
+	height: 18px;
+	margin-left: 6px;
+	align-self: center;
+}
+
+.ar-header-sync-indicator .ar-mini-spinner {
+	width: 14px;
+	height: 14px;
+	border-width: 2px;
+}
+
+/* ── Content panel ── */
+
+.ar-apple-content {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding: 16px 20px 0;
+}
+
+/* Back button (narrow mode) */
+.ar-back-btn {
+	display: none;
+	align-items: center;
+	gap: 4px;
+	color: var(--ar-blue);
+	font-size: 14px;
+	cursor: pointer;
+	padding: 0 0 8px;
+	user-select: none;
+}
+
+.ar-back-btn svg {
+	width: 16px;
+	height: 16px;
+}
+
+.ar-back-btn:hover {
+	opacity: 0.8;
+}
+
+/* Content header */
+.ar-content-header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	padding-bottom: 2px;
+}
+
+.ar-content-header-left {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.ar-content-title {
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.ar-content-count {
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+/* Performance banner */
+.ar-perf-banner-host {
+	margin-top: 6px;
+	margin-bottom: 4px;
+}
+
+.ar-perf-banner {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.06);
+	color: var(--ar-text-secondary);
+	font-size: 12px;
+}
+
+.ar-perf-banner-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.ar-perf-banner-primary,
+.ar-perf-banner-secondary {
+	border: none;
+	border-radius: 999px;
+	padding: 3px 10px;
+	font-size: 11px;
+	cursor: pointer;
+}
+
+.ar-perf-banner-primary {
+	background: var(--ar-blue);
+	color: #fff;
+}
+
+.ar-perf-banner-primary:hover {
+	opacity: 0.9;
+}
+
+.ar-perf-banner-secondary {
+	background: transparent;
+	color: var(--ar-blue);
+}
+
+.ar-perf-banner-secondary:hover {
+	text-decoration: underline;
+}
+
+/* Refresh button */
+.ar-refresh-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 6px;
+	cursor: pointer;
+	color: var(--ar-text-tertiary);
+	transition: background 0.15s, color 0.15s;
+}
+
+.ar-refresh-btn:hover {
+	background: var(--ar-row-hover);
+	color: var(--ar-text-primary);
+}
+
+.ar-refresh-btn svg {
+	width: 14px;
+	height: 14px;
+}
+
+.ar-refresh-btn.ar-refreshing {
+	color: var(--ar-text-secondary);
+}
+
+.ar-refresh-btn.ar-refreshing svg {
+	animation: ar-refresh-throb 0.9s ease-in-out infinite;
+	transform-origin: 50% 50%;
+}
+
+/* Subtitle */
+.ar-content-subtitle {
+	font-size: 12px;
+	color: var(--ar-text-secondary);
+	padding-bottom: 12px;
+	min-height: 18px;
+}
+
+.ar-subtitle-completed {
+	color: var(--ar-text-secondary);
+}
+
+.ar-subtitle-sep {
+	color: var(--ar-text-tertiary);
+}
+
+.ar-subtitle-action {
+	color: var(--ar-blue);
+}
+
+.ar-subtitle-action:hover {
+	text-decoration: underline;
+}
+
+/* Reminders scroll area */
+.ar-reminders-scroll {
+	flex: 1;
+	overflow-y: auto;
+	min-height: 0;
+	padding-bottom: 24px;
+}
+
+/* Individual reminder row */
+.ar-apple-reminder-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 10px 8px;
+	border-radius: 8px;
+	cursor: grab;
+	border-bottom: 1px solid var(--ar-divider);
+	transition: opacity 0.35s ease, transform 0.35s ease, background 0.12s ease;
+}
+
+.ar-apple-reminder-row:last-child {
+	border-bottom: none;
+}
+
+.ar-apple-reminder-row:hover {
+	background: var(--ar-row-hover);
+}
+
+.ar-apple-reminder-row:active {
+	cursor: grabbing;
+}
+
+.ar-apple-reminder-row.is-selected {
+	background: var(--ar-row-active);
+}
+
+.ar-apple-reminder-row.is-completing {
+	opacity: 0;
+	transform: translateX(-20px);
+	transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.ar-apple-reminder-row.ar-row-removing {
+	opacity: 0;
+	transform: translateX(-20px);
+	transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.ar-apple-reminder-row.ar-row-inserting {
+	opacity: 0;
+	transform: translateY(-6px);
+}
+
+/* Circle checkbox */
+.ar-circle-checkbox {
+	width: 22px;
+	height: 22px;
+	min-width: 22px;
+	border-radius: 50%;
+	border: 1.5px solid var(--ar-checkbox-border);
+	cursor: pointer;
+	margin-top: 1px;
+	transition: background 0.2s, border-color 0.2s;
+	position: relative;
+	flex-shrink: 0;
+}
+
+.ar-circle-checkbox:hover {
+	border-color: rgba(255, 255, 255, 0.45);
+	background: rgba(255, 255, 255, 0.05);
+}
+
+.ar-circle-checkbox.is-checked {
+	background: var(--ar-blue);
+	border-color: var(--ar-blue);
+}
+
+.ar-circle-checkbox.is-checked::after {
+	content: '';
+	position: absolute;
+	top: 4px;
+	left: 7px;
+	width: 5px;
+	height: 9px;
+	border: solid #fff;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+
+.ar-circle-checkbox.ar-toggling {
+	animation: ar-checkbox-pulse 0.3s ease;
+}
+
+@keyframes ar-checkbox-pulse {
+	0% { transform: scale(1); }
+	50% { transform: scale(0.85); }
+	100% { transform: scale(1); }
+}
+
+/* Reminder info */
+.ar-reminder-info {
+	flex: 1;
+	min-width: 0;
+}
+
+.ar-reminder-name-row {
+	display: flex;
+	align-items: baseline;
+	gap: 5px;
+	line-height: 1.45;
+}
+
+.ar-priority-badge {
+	font-weight: 700;
+	flex-shrink: 0;
+	font-size: 14px;
+}
+
+.ar-priority-badge.ar-prio-accent-mode {
+	/* Use inline color from the list accent; keep layout identical to preset mode */
+}
+
+.ar-prio-high {
+	color: var(--ar-prio-high);
+}
+
+.ar-prio-medium {
+	color: var(--ar-prio-medium);
+}
+
+.ar-prio-low {
+	color: var(--ar-prio-low);
+}
+
+.ar-reminder-name {
+	font-size: 14px;
+	font-weight: 400;
+	color: var(--ar-text-primary);
+	word-break: break-word;
+}
+
+.ar-reminder-notes {
+	font-size: 12px;
+	color: var(--ar-text-secondary);
+	margin-top: 2px;
+	line-height: 1.4;
+	white-space: pre-wrap;
+}
+
+.ar-reminder-due {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 11px;
+	color: var(--ar-text-tertiary);
+	margin-top: 3px;
+}
+
+.ar-reminder-due-icon {
+	display: flex;
+}
+
+.ar-reminder-due-icon svg {
+	width: 11px;
+	height: 11px;
+}
+
+/* Completed reminder */
+.ar-apple-reminder-row.is-completed .ar-reminder-name {
+	text-decoration: line-through;
+	color: var(--ar-text-secondary);
+}
+
+.ar-apple-reminder-row.is-completed .ar-priority-badge {
+	opacity: 0.35;
+}
+
+/* ── State screens ── */
+
+.ar-spinner {
+	width: 24px;
+	height: 24px;
+	border: 2.5px solid rgba(255, 255, 255, 0.1);
+	border-top-color: var(--ar-blue);
+	border-radius: 50%;
+	animation: ar-spin 0.7s linear infinite;
+}
+
+@keyframes ar-spin {
+	to { transform: rotate(360deg); }
+}
+
+.ar-apple-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 48px 0;
+}
+
+.ar-apple-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 48px 16px;
+	text-align: center;
+	color: var(--ar-text-tertiary);
+	gap: 8px;
+}
+
+.ar-apple-empty svg {
+	width: 36px;
+	height: 36px;
+	opacity: 0.4;
+}
+
+.ar-apple-empty p {
+	margin: 0;
+	font-size: 14px;
+}
+
+@keyframes ar-refresh-throb {
+	0% {
+		transform: scale(1) rotate(0deg);
+	}
+	50% {
+		transform: scale(1.06) rotate(20deg);
+	}
+	100% {
+		transform: scale(1) rotate(0deg);
+	}
+}
+
+.ar-apple-error {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 32px 16px;
+	text-align: center;
+	color: var(--ar-prio-high);
+	gap: 8px;
+}
+
+.ar-apple-error svg {
+	width: 28px;
+	height: 28px;
+}
+
+.ar-apple-error p {
+	margin: 0;
+	font-size: 13px;
+}
+
+.ar-apple-permission small {
+	color: var(--ar-text-secondary);
+	font-size: 11px;
+	display: block;
+	margin-top: 4px;
+}
+
+/* ── Scrollbar styling ── */
+
+.ar-apple-root ::-webkit-scrollbar {
+	width: 6px;
+}
+
+.ar-apple-root ::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.ar-apple-root ::-webkit-scrollbar-thumb {
+	background: rgba(255, 255, 255, 0.12);
+	border-radius: 3px;
+}
+
+.ar-apple-root ::-webkit-scrollbar-thumb:hover {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Drag & drop in editor ── */
+
+.cm-dropCursor {
+	border-left-width: 0 !important;
+	border-top: 2px solid var(--interactive-accent) !important;
+}
+
+.ar-drop-insertion-line {
+	position: absolute;
+	height: 2px;
+	background: var(--interactive-accent);
+	pointer-events: none;
+	z-index: 7;
+	border-radius: 999px;
+}
+
+body.ar-reminder-drop-not-allowed,
+body.ar-reminder-drop-not-allowed * {
+	cursor: not-allowed !important;
+}
+
+.ar-drop-format-popover {
+	position: fixed;
+	z-index: var(--layer-popover);
+	display: flex;
+	gap: 6px;
+	padding: 8px;
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 8px;
+	box-shadow: var(--shadow-l);
+}
+
+.ar-drop-format-popover button {
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+	color: var(--text-normal);
+	border-radius: 6px;
+	padding: 4px 8px;
+	cursor: pointer;
+}
+
+.ar-drop-format-popover button:hover {
+	background: var(--background-primary-alt);
+}
+
+.ar-action-notice-text {
+	margin-right: 8px;
+}
+
+.ar-action-notice-btn {
+	margin-left: 6px;
+	border: 1px solid var(--background-modifier-border);
+	background: transparent;
+	color: var(--text-accent);
+	border-radius: 6px;
+	padding: 2px 7px;
+	cursor: pointer;
+}
+
+.ar-action-notice-btn:hover {
+	background: var(--background-modifier-hover);
+}
+
+/* ── Embedded reminder cards ── */
+
+.ar-linked-reminder-card {
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-secondary);
+	border-radius: 10px;
+	padding: 10px 12px;
+	margin: 6px 0;
+}
+
+.ar-linked-reminder-card.ar-linked-reminder-card-markdown {
+	border-left: 4px solid var(--interactive-accent);
+	border-radius: 8px;
+}
+
+.ar-linked-reminder-card.is-orphaned {
+	opacity: 0.72;
+}
+
+.ar-linked-card-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ar-linked-card-title {
+	font-weight: 600;
+	flex: 1;
+}
+
+.ar-linked-card-toggle,
+.ar-linked-card-refresh {
+	border: 1px solid var(--background-modifier-border);
+	background: var(--background-primary);
+	color: var(--text-normal);
+	border-radius: 6px;
+	padding: 2px 8px;
+	cursor: pointer;
+}
+
+.ar-linked-card-toggle:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.ar-linked-card-meta {
+	margin-top: 6px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	color: var(--text-muted);
+	font-size: 0.9em;
+}
+
+/* List chip (Obsidian and Apple) */
+.ar-linked-card-list {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.ar-linked-card-list-icon {
+	width: 18px;
+	height: 18px;
+	min-width: 18px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.ar-linked-card-list-icon-inner {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.ar-linked-card-list-icon-inner svg {
+	width: 10px;
+	height: 10px;
+	color: #fff;
+}
+
+.ar-linked-card-list-name {
+	font-size: 0.85em;
+}
+
+/* Obsidian priority badge (left of title) */
+.ar-linked-prio-high {
+	color: #ff453a;
+}
+
+.ar-linked-prio-medium {
+	color: #ff9f0a;
+}
+
+.ar-linked-prio-low {
+	color: #0a84ff;
+}
+
+.ar-linked-card-notes {
+	margin-top: 6px;
+	white-space: pre-wrap;
+	color: var(--text-muted);
+}
+
+.ar-linked-card-warning {
+	margin-top: 6px;
+	color: var(--text-warning);
+	font-size: 0.9em;
+}
+
+/* ── Embedded card: Apple style ── */
+
+.ar-linked-reminder-card-apple {
+	--ar-sidebar-bg: #1c1c1e;
+	--ar-content-bg: #2c2c2e;
+	--ar-card-bg: #2c2c2e;
+	--ar-row-hover: rgba(255, 255, 255, 0.06);
+	--ar-row-active: #3a3a5c;
+	--ar-text-primary: #e5e5ea;
+	--ar-text-secondary: #98989f;
+	--ar-text-tertiary: #636366;
+	--ar-divider: rgba(255, 255, 255, 0.08);
+	--ar-checkbox-border: rgba(255, 255, 255, 0.25);
+	--ar-prio-high: #ff453a;
+	--ar-prio-medium: #ff9f0a;
+	--ar-prio-low: #0a84ff;
+	--ar-blue: #0a84ff;
+	--ar-red: #ff453a;
+	--ar-orange: #ff9f0a;
+	--ar-gray: #636366;
+
+	background: var(--ar-card-bg);
+	border: 1px solid var(--ar-divider);
+	border-radius: 12px;
+	padding: 12px 14px;
+	margin: 6px 0;
+	color: var(--ar-text-primary);
+	font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+}
+
+.ar-linked-reminder-card-apple .ar-linked-card-header-apple {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.ar-linked-reminder-card-apple .ar-linked-card-title {
+	font-weight: 400;
+}
+
+.ar-linked-reminder-card-apple .ar-linked-card-refresh {
+	border: none;
+	background: transparent;
+	color: var(--ar-text-secondary);
+	padding: 4px;
+	cursor: pointer;
+	margin-left: auto;
+}
+
+.ar-linked-reminder-card-apple .ar-linked-card-refresh:hover {
+	color: var(--ar-text-primary);
+	background: var(--ar-row-hover);
+	border-radius: 6px;
+}
+
+.ar-linked-reminder-card-apple .ar-circle-checkbox.is-disabled {
+	opacity: 0.5;
+	pointer-events: none;
+	cursor: not-allowed;
+}
+
+.ar-linked-reminder-card-markdown .ar-circle-checkbox.is-disabled {
+	opacity: 0.5;
+	pointer-events: none;
+	cursor: not-allowed;
+}
+
+.ar-linked-reminder-card-apple .ar-linked-card-meta {
+	color: var(--ar-text-secondary);
+}
+
+.ar-linked-reminder-card-apple .ar-linked-card-list-name {
+	color: var(--ar-text-secondary);
+}
+
+.ar-linked-reminder-card-apple .ar-linked-card-notes {
+	color: var(--ar-text-secondary);
+	font-size: 12px;
+}
+
+.ar-linked-reminder-card-apple .ar-linked-card-warning {
+	color: var(--ar-orange);
+}
+
+/* ══════════════════════════════════════════════════
+   Reminder-Note Interlock
+   ══════════════════════════════════════════════════ */
+
+/* ── Sidebar linked-note indicator ── */
+
+.ar-linked-note-icon,
+.ar-create-note-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+	margin-left: auto;
+	border-radius: 4px;
+	cursor: pointer;
+	transition: opacity 0.15s, background 0.15s;
+}
+
+.ar-linked-note-icon svg,
+.ar-create-note-icon svg {
+	width: 14px;
+	height: 14px;
+}
+
+.ar-linked-note-icon {
+	color: var(--ar-blue);
+	opacity: 0.6;
+}
+
+.ar-linked-note-icon:hover {
+	opacity: 1;
+	background: var(--ar-row-hover);
+}
+
+.ar-create-note-icon {
+	color: var(--ar-text-tertiary);
+	opacity: 0;
+}
+
+.ar-apple-reminder-row:hover .ar-create-note-icon {
+	opacity: 0.45;
+}
+
+.ar-create-note-icon:hover {
+	opacity: 1 !important;
+	color: var(--ar-text-secondary);
+	background: var(--ar-row-hover);
+}
+
+/* ── File explorer drag-to-folder highlight ── */
+
+.nav-folder-title.ar-folder-drop-highlight {
+	background: var(--interactive-accent) !important;
+	color: #fff !important;
+	border-radius: 6px;
+	transition: background 0.15s;
+}
+
+/* ══════════════════════════════════════════════════
+   Banner-style linked-note header card
+   ══════════════════════════════════════════════════ */
+
+.ar-header-block {
+	--ar-banner-accent: var(--ar-blue);
+	position: relative;
+	border: none !important;
+	border-radius: 12px;
+	margin: 0 -20px 12px;
+	padding: 16px 20px;
+	overflow: hidden;
+	background:
+		linear-gradient(
+			to bottom,
+			color-mix(in srgb, var(--ar-banner-accent) 8%, transparent) 0%,
+			transparent 45%
+		);
+}
+
+/* ── Header row ── */
+
+.ar-header-block .ar-linked-card-header,
+.ar-header-block .ar-linked-card-header-apple {
+	gap: 12px;
+	padding-bottom: 4px;
+}
+
+/* ── Larger checkbox ── */
+
+.ar-header-block .ar-circle-checkbox {
+	width: 28px;
+	height: 28px;
+	min-width: 28px;
+	border-width: 2px;
+}
+
+.ar-header-block .ar-circle-checkbox.is-checked::after {
+	top: 5px;
+	left: 9px;
+	width: 6px;
+	height: 11px;
+	border-width: 0 2.5px 2.5px 0;
+}
+
+/* ── Larger title ── */
+
+.ar-header-block .ar-linked-card-title {
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+/* ── Priority badge scaled ── */
+
+.ar-header-block .ar-priority-badge {
+	font-size: 18px;
+}
+
+/* ── Meta row ── */
+
+.ar-header-block .ar-linked-card-meta {
+	font-size: 13px;
+	gap: 14px;
+	margin-top: 10px;
+}
+
+.ar-header-block .ar-linked-card-list-icon {
+	width: 22px;
+	height: 22px;
+	min-width: 22px;
+}
+
+.ar-header-block .ar-linked-card-list-icon-inner svg {
+	width: 12px;
+	height: 12px;
+}
+
+.ar-header-block .ar-linked-card-list-name {
+	font-size: 13px;
+}
+
+.ar-header-block .ar-reminder-due {
+	font-size: 13px;
+	gap: 5px;
+}
+
+.ar-header-block .ar-reminder-due-icon svg {
+	width: 13px;
+	height: 13px;
+}
+
+/* ── Notes section ── */
+
+.ar-header-block .ar-linked-card-notes {
+	font-size: 14px;
+	margin-top: 10px;
+	line-height: 1.5;
+}
+
+/* ── Orphan warning ── */
+
+.ar-header-block .ar-linked-card-warning {
+	margin-top: 10px;
+}
+
+/* ── Refresh button (Apple style) ── */
+
+.ar-header-block .ar-linked-card-refresh {
+	margin-left: auto;
+	flex-shrink: 0;
+}
+

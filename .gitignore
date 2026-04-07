@@ -7,4 +7,19 @@ data.json
 # They should be uploaded to GitHub releases instead.
 main.js
 test-vault/.obsidian
-main.js
+
+# Lokale Testskripte für Apple Reminders ignorieren
+local-reminders-scripts/
+
+# Editor / local machine
+.idea/
+
+# Vault-local runtime state (may contain reminder metadata)
+cache.json
+link-registry.json
+
+# Built helper binary (rebuild via build-native-helper.sh)
+bin/
+
+# SwiftPM
+native/**/.build/

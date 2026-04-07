@@ -61,7 +61,7 @@ Run commands from the plugin root (`.obsidian/plugins/obsidian-apple-reminders-p
 | `npm run dev-build -- production` | Verified | One-shot production build using the same esbuild config. |
 | `bash build-native-helper.sh` | Verified | Builds `native/ar-reminders-helper` and installs `bin/ar-reminders-helper`. |
 | `npm test` | Verified | Runs the full vitest suite once (vitest; includes backend contract tests). |
-| CI (GitHub Actions) | Verified | On push/PR: `npm install` → `npm test` → `npm run build` on `ubuntu-latest` (`.github/workflows/ci.yml`). |
+| CI (GitHub Actions) | Verified | On push/PR: `pnpm install --frozen-lockfile` → `pnpm test` → `pnpm run build` on `ubuntu-latest` (`.github/workflows/ci.yml`). |
 | `npm run test:watch` | Verified | vitest in watch mode for active development. |
 | `npm run test:coverage` | Verified | vitest with V8 coverage for the six core modules. |
 | `npm run deploy` | Verified | **Tests must pass first.** Runs `npm test` → `npm run build` → `scripts/deploy.mjs`. Aborts on any failure. |

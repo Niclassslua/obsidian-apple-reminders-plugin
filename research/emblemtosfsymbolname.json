@@ -1,0 +1,73 @@
+[
+  { "emblem": "default", "sfSymbolName": "list.bullet" },
+  { "emblem": "bookmarks1", "sfSymbolName": "bookmark.fill" },
+  { "emblem": "bookmarks2", "sfSymbolName": "mappin" },
+  { "emblem": "celebration1", "sfSymbolName": "gift.fill" },
+  { "emblem": "celebration2", "sfSymbolName": "birthday.cake.fill" },
+  { "emblem": "education1", "sfSymbolName": "graduationcap.fill" },
+  { "emblem": "education2", "sfSymbolName": "backpack.fill" },
+  { "emblem": "education3", "sfSymbolName": "pencil.and.ruler.fill" },
+  { "emblem": "education4", "sfSymbolName": "document.fill" },
+  { "emblem": "education5", "sfSymbolName": "book.fill" },
+  { "emblem": "finance1", "sfSymbolName": "tray.full.fill" }, // Should be Apple Wallet Icon
+  { "emblem": "finance2", "sfSymbolName": "creditcard.fill" },
+  { "emblem": "finance3", "sfSymbolName": "banknote.fill" }, // Should be Banknote and Coins Icon
+  { "emblem": "fitness", "sfSymbolName": "dumbbell.fill" },
+  { "emblem": "sport6", "sfSymbolName": "figure.run" },
+  { "emblem": "food", "sfSymbolName": "fork.knife" },
+  { "emblem": "wine", "sfSymbolName": "wineglass.fill" }, // Not 1:1 but still the best match
+  { "emblem": "health1", "sfSymbolName": "pills.fill" },
+  { "emblem": "health2", "sfSymbolName": "stethoscope" },
+  { "emblem": "lifestyle1", "sfSymbolName": "chair.lounge.fill" }, // Should be Chair side perspective Icon
+  { "emblem": "lifestyle2", "sfSymbolName": "house.fill" },
+  { "emblem": "location1", "sfSymbolName": "building.2.fill" }, // Not 1:1 but still the best match
+  { "emblem": "location2", "sfSymbolName": "building.columns.fill" }, 
+  { "emblem": "location3", "sfSymbolName": "tent.fill" },
+  { "emblem": "media1", "sfSymbolName": "tv" },
+  { "emblem": "media2", "sfSymbolName": "music.note" }, // Should be Apple Music Icon
+  { "emblem": "media3", "sfSymbolName": "display" }, // Should be Macintosh Icon
+  { "emblem": "media4", "sfSymbolName": "gamecontroller.fill" },
+  { "emblem": "media5", "sfSymbolName": "headphones" }, // Not 1:1 but still the best match
+  { "emblem": "nature1", "sfSymbolName": "leaf.fill" },
+  { "emblem": "nature2", "sfSymbolName": "carrot.fill" },
+  { "emblem": "people1", "sfSymbolName": "figure.arms.open" },
+  { "emblem": "people2", "sfSymbolName": "figure.2.arms.open" },
+  { "emblem": "people3", "sfSymbolName": "figure.2.and.child.holdinghands" },
+  { "emblem": "pet1", "sfSymbolName": "pawprint.fill" },
+  { "emblem": "pet2", "sfSymbolName": "teddybear.fill" },
+  { "emblem": "pet3", "sfSymbolName": "fish.fill" },
+  { "emblem": "shopping1", "sfSymbolName": "basket.fill" }, // Not 1:1 but still the best match
+  { "emblem": "shopping2", "sfSymbolName": "cart.fill" },
+  { "emblem": "shopping3", "sfSymbolName": "bag.fill" }, // Not 1:1 but still the best match
+  { "emblem": "shopping4", "sfSymbolName": "shippingbox.fill" },
+  { "emblem": "sport1", "sfSymbolName": "soccerball.inverse" },  // Not 1:1 but still the best match, weird icon imo
+  { "emblem": "sport2", "sfSymbolName": "baseball.fill" }, 
+  { "emblem": "sport3", "sfSymbolName": "basketball.fill" },
+  { "emblem": "sport4", "sfSymbolName": "rugbyball.fill" },
+  { "emblem": "sport5", "sfSymbolName": "tennis.racket" }, // Not 1:1 but still the best match
+  { "emblem": "transport1", "sfSymbolName": "tram.fill" },
+  { "emblem": "transport2", "sfSymbolName": "airplane" },
+  { "emblem": "transport3", "sfSymbolName": "sailboat.fill" }, // Not 1:1 but still the best match
+  { "emblem": "transport4", "sfSymbolName": "car.fill" },
+  { "emblem": "vacation", "sfSymbolName": "beach.umbrella.fill" }, // Not 1:1 but still the best match
+  { "emblem": "weather2", "sfSymbolName": "sun.max.fill" },
+  { "emblem": "weather1", "sfSymbolName": "moon.fill" },
+  { "emblem": "weather3", "sfSymbolName": "drop.fill" },
+  { "emblem": "weather4", "sfSymbolName": "snowflake" },
+  { "emblem": "weather5", "sfSymbolName": "flame.fill" },
+  { "emblem": "work1", "sfSymbolName": "briefcase.fill" },
+  { "emblem": "work2", "sfSymbolName": "wrench.and.screwdriver.fill" }, // Not 1:1, Should be older Wrench and Screwdriver Icon
+  { "emblem": "work3", "sfSymbolName": "scissors" },
+  { "emblem": "work4", "sfSymbolName": "compass.drawing" }, // Not 1:1, Should be older Compass Drawing Icon
+  { "emblem": "work5", "sfSymbolName": "curlybraces" },
+  { "emblem": "concept1", "sfSymbolName": "lightbulb.fill" },
+  { "emblem": "concept2", "sfSymbolName": "bubble.fill" },
+  { "emblem": "concept3", "sfSymbolName": "shoeprints.fill" }, // Not 1:1, Should be older shoeprints Icon
+  { "emblem": "symbol7", "sfSymbolName": "staroflife.fill" },
+  { "emblem": "symbol4", "sfSymbolName": "square.fill" },
+  { "emblem": "symbol3", "sfSymbolName": "circle.fill" },
+  { "emblem": "symbol2", "sfSymbolName": "triangle.fill" },
+  { "emblem": "symbol5", "sfSymbolName": "diamond.fill" },
+  { "emblem": "symbol6", "sfSymbolName": "heart.fill" },
+  { "emblem": "symbol1", "sfSymbolName": "star.fill" }
+]
