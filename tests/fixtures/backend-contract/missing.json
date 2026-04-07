@@ -1,0 +1,10 @@
+{
+	"native": {
+		"missing": true,
+		"id": "contract-fake-id-missing"
+	},
+	"applescript": {
+		"missing": true,
+		"id": "contract-fake-id-missing"
+	}
+}

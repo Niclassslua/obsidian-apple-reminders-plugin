@@ -1,0 +1,20 @@
+{
+	"native": {
+		"id": "contract-fake-id-full",
+		"name": "Walk dog",
+		"completed": true,
+		"dueDate": "Monday, April 7, 2025 at 9:00:00 AM",
+		"priority": 5,
+		"body": "bring leash",
+		"listName": "Personal"
+	},
+	"applescript": {
+		"id": "contract-fake-id-full",
+		"name": "Walk dog",
+		"completed": true,
+		"dueDate": "Monday, April 7, 2025 at 9:00:00 AM",
+		"priority": 5,
+		"body": "bring leash",
+		"listName": "Personal"
+	}
+}

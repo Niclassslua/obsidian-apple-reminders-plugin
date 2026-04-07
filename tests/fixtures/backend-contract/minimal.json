@@ -1,0 +1,12 @@
+{
+	"native": {
+		"id": "contract-fake-id-minimal",
+		"name": "Buy milk",
+		"completed": false
+	},
+	"applescript": {
+		"id": "contract-fake-id-minimal",
+		"name": "Buy milk",
+		"completed": false
+	}
+}

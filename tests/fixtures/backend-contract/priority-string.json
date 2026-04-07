@@ -1,0 +1,14 @@
+{
+	"native": {
+		"id": "contract-fake-id-pri",
+		"name": "Priority as string",
+		"completed": false,
+		"priority": "9"
+	},
+	"applescript": {
+		"id": "contract-fake-id-pri",
+		"name": "Priority as string",
+		"completed": false,
+		"priority": "9"
+	}
+}
