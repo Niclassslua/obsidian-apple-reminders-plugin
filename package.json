@@ -1,8 +1,16 @@
 {
-	"name": "obsidian-sample-plugin",
-	"version": "1.0.1",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
+	"name": "obsidian-apple-reminders-plugin",
+	"version": "2.0.0",
+	"description": "Fast, local Apple Reminders integration for Obsidian with an optional native Swift helper",
 	"main": "main.js",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Niclassslua/obsidian-apple-reminders-plugin.git"
+	},
+	"bugs": {
+		"url": "https://github.com/Niclassslua/obsidian-apple-reminders-plugin/issues"
+	},
+	"homepage": "https://github.com/Niclassslua/obsidian-apple-reminders-plugin#readme",
 	"scripts": {
 		"dev-build": "node esbuild.config.mjs",
 		"dev-copy": "copy-and-watch --watch main.js manifest.json test-vault/.obsidian/plugins/obsidian-apple-reminders-plugin/",
@@ -14,9 +22,15 @@
 		"test:watch": "vitest",
 		"test:coverage": "vitest run --coverage"
 	},
-	"keywords": [],
-	"author": "",
-	"license": "MIT",
+	"keywords": [
+		"obsidian",
+		"obsidian-plugin",
+		"apple-reminders",
+		"reminders",
+		"macos"
+	],
+	"author": "Niclas Frey",
+	"license": "GPL-3.0-only",
 	"devDependencies": {
 		"@types/node": "^22.19.17",
 		"@typescript-eslint/eslint-plugin": "5.29.0",

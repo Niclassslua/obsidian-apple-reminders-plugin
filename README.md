@@ -1,185 +1,388 @@
-# Apple Reminders
+# Apple Reminders for Obsidian
 
-![Reminders Plugin used with daily notes](/docs/RemindersPlugin.gif)
+Apple Reminders for Obsidian is a macOS desktop plugin for working with Apple Reminders directly inside your vault. It adds a dedicated Reminders view, lets you drag reminders into Markdown notes, creates linked reminder notes, and keeps completion state in sync between Obsidian and Apple Reminders.
 
-A plugin to attempt to bring Apple Reminders into [Obsidian](https://obsidian.md). 
+Everything runs locally on your Mac. The plugin uses AppleScript out of the box and can optionally use a native Swift helper for faster Reminders access.
 
-Note: This plugin can get a bit heavy but I've tried to make it as effecient as possible. Any recommendations are welcome.
+## What This Plugin Does
 
-(I'm not responsible for any loss of data....though this plugin never deletes any reminder, only ever alters their properties)
+### Apple Reminders View
 
-##### Change Log
+- Adds a dedicated **Apple Reminders** view to Obsidian.
+- Opens from the ribbon icon or command palette.
+- Can open in the right sidebar, a normal tab, or a popout window.
+- Shows Reminders lists with names, colors, custom icons, and incomplete counts.
+- Shows smart-list counts such as today, scheduled, all, flagged, and completed when available.
+- Displays reminders with title, notes, due date, priority, completion state, and linked-note status.
+- Supports manual refresh and full sync.
+- Supports automatic refresh in balanced/live modes.
+- Preserves a selected list between sessions.
+- Can defer startup loading so Obsidian opens faster.
 
-v2.0:
-- !! Massive overhaul of entire codebase
-- Added better refreshing
-- Added Settings
-- Fixed bugs that blocked reminder access in later MacOS versions
+### Reminder Completion
 
-v0.2:
-- Implemented basic Filtering
-- Displayed more Data
-- UI Improvements
+- Complete reminders from the Obsidian Reminders view.
+- Update the visible row and list counts after completion.
+- Complete linked Markdown checkboxes and push that state back to Apple Reminders.
+- Complete rendered reminder cards and push that state back to Apple Reminders.
+- Pull completion changes from Apple Reminders back into linked notes.
+- Choose bidirectional sync or one-way sync in either direction.
 
-# Requirements
+### Drag and Drop Into Notes
 
-This plugin is **macOS desktop only** (`isDesktopOnly: true`). It uses AppleScript or an optional native Swift helper to communicate with Apple Reminders.
+Drag reminders from the Reminders view into Markdown notes in source mode.
 
-> **Privacy**: All Reminders data stays on your Mac. The plugin makes no network requests and sends no telemetry. Caching (when enabled) is stored inside your vault and never leaves it. The optional native helper reads Reminders via macOS EventKit APIs and writes nothing to disk.
+Supported insert formats:
 
-# Installation Instructions
+- **Inline checkbox**: a Markdown task with a hidden reminder ID.
+- **Embedded card**: an `apple-reminder` code block that renders as an interactive card.
+- **Plain text**: the reminder title only.
+- **Always ask**: choose the format at drop time.
 
-### Manual
+Hold Option while dropping to force plain text insertion.
 
-1. Download and unzip the release folder `obsidian-apple-reminders-plugin.zip`
-2. Copy the `obsidian-apple-reminders-plugin` folder into the `.obsidian/plugins` folder
-3. Start Obsidian
-4. Enable `Apple Reminders` in `Third-Party Plugins`
+The plugin avoids inserting linked reminder content into unsafe locations such as fenced code blocks and Markdown tables.
 
-### Obsidian Built-In Plugin Manager
+### Linked Reminder Checkboxes
 
-Add this plugin from the Community Plugins Tab
-# How To Use
+Inline checkbox drops look like this:
 
-Create a code block like so:
+```markdown
+- [ ] Renew passport *(due: July 12)* <!-- reminder-id: x-apple-reminder://... -->
+```
 
-````
-```apple-reminders
-list: List Name
+The hidden `reminder-id` comment is what lets the plugin identify the Apple Reminders item later. When sync allows it, checking or unchecking the task in Obsidian updates the original reminder.
+
+### Embedded Reminder Cards
+
+Embedded card drops use an `apple-reminder` code block:
+
+````markdown
+```apple-reminder
+id: x-apple-reminder://...
+style: markdown
+title: Renew passport
+listName: Personal
+dueDate: Monday, July 12, 2026 at 9:00:00 AM
+priority: 5
+notes: Bring photo and old passport.
 ```
 ````
 
-This will fetch all uncompleted reminders in the list `List Name`.
+Cards render inside reading mode with completion controls, reminder metadata, notes, refresh controls, and orphan warnings when the original reminder can no longer be found.
 
-Note:
-  - If the list does not exist, it will create it.
-  - This uses the [yaml](https://yaml.org) format specification.
-  - Nested (aka 'Indented') Reminders don't work. This is cause Apple doesn't expose this feature yet through apple script for some reason. (Bummer, I know.)
-  
-## Additional Features
+Card styles:
 
-#### Pull Specific Reminders
+- **Obsidian / Markdown**: fits Obsidian's native note style.
+- **Apple**: closer to the Apple Reminders visual style.
 
-```yaml
-list: List Name
-reminders:
-  - Reminder 1
-  - Reminder 2
+### Linked Notes
+
+Each reminder row can create or open a dedicated linked note.
+
+Linked notes:
+
+- Start with a reminder header block.
+- Can render the header as a banner or card.
+- Are tracked in `link-registry.json`.
+- Open from the reminder row when already linked.
+- Can be stored in a default folder.
+- Can use per-list destination folders.
+- Are protected against accidental duplicate reminder links when a note is copied.
+- Stay linked after note renames.
+- Clean up registry entries when notes are deleted.
+
+### Orphan Handling
+
+If a linked reminder no longer exists in Apple Reminders, the plugin marks the linked note content as orphaned and can help clean it up.
+
+Orphan handling works for:
+
+- Linked checkbox lines.
+- Embedded reminder cards.
+- Linked note header blocks.
+
+### Native macOS Integration
+
+The plugin has two backend paths:
+
+- **AppleScript**: default, no extra install.
+- **Native Swift helper**: optional EventKit helper for faster list and reminder reads.
+
+Backend mode can be:
+
+- **Automatic**: use the native helper when installed, otherwise AppleScript.
+- **Native helper**: require the helper.
+- **AppleScript**: force AppleScript.
+
+The helper is optional. The plugin still works without it.
+
+### Cache and Performance
+
+The plugin can keep an optional vault-local cache:
+
+- **Off**: no extra cache.
+- **Lists only**: cache list names, colors, icons, and order.
+- **Lists + reminders**: cache full reminder contents for faster large-list loading.
+
+List metadata can be refreshed:
+
+- Only on full sync.
+- On every refresh.
+- At a configured interval.
+
+Developer options include:
+
+- Debug logging.
+- Performance timing logs.
+
+## Requirements
+
+- macOS.
+- Obsidian desktop.
+- Apple Reminders available on the same Mac.
+- Reminders/Automation permission granted to Obsidian.
+
+This plugin is desktop-only. It does not support Obsidian mobile because Apple Reminders access depends on macOS APIs.
+
+## Installation
+
+### Manual Install
+
+1. Download the latest release from [GitHub Releases](https://github.com/Niclassslua/obsidian-apple-reminders-plugin/releases).
+2. Unzip the release.
+3. Copy the plugin folder into your vault:
+
+   ```text
+   <vault>/.obsidian/plugins/obsidian-apple-reminders-plugin/
+   ```
+
+4. Restart Obsidian or reload community plugins.
+5. Enable **Apple Reminders** in **Settings > Community plugins**.
+6. Open the plugin from the ribbon icon or command palette.
+
+### Community Plugin Install
+
+Once accepted into Obsidian Community Plugins, install it from:
+
+```text
+Settings > Community plugins > Browse
 ```
 
-This will do 2 things:
- 1. Will Create 'Reminder 1' or 'Reminder 2' if it doesn't exist
- 2. If 'Reminder 1' or 'Reminder 2' does exist, it will fetch it and show it's status. 
-  - (I.e. it fetches the reminders regardless of whether they are completed, effectively bypassing the default settings of a list only fetching reminders that aren't completed yet.)
+## First Run and macOS Permissions
 
-#### Filters
+On first use, macOS may ask for permission. Allow Obsidian to access or control Reminders.
 
-```yaml
-list: List Name
-reminders:
-  - Some Random (Possibly) Completed Reminder That Doesn't Matter
-filters:
-  - date: today - next month
-  - priority: high
+If reminders do not load, check:
+
+```text
+System Settings > Privacy & Security > Reminders
+System Settings > Privacy & Security > Automation
 ```
 
-So far only the ```date``` and ```priority``` fields are filterable since those are mostly what I pay attention to. (If you'd like other fields to be implemented please create an issue)
+Make sure Obsidian is allowed, then restart Obsidian.
 
-Things to Note:
-1. The ```date``` field is parsed using the [Chrono.js](https://github.com/wanasit/chrono) library and thus has all the features (and or issues) that it has. Please refer to it's documentation to see what is available.
-  - However please note that the dates are compared using [Moment.js](https://momentjs.com/docs/#/query/is-same/) (specifically the isSame and isBetween (inclusive) functions) and the dates are limited to the 'day' value. This means that times are ignored.
-    - So for example, if you try to pull reminders ```between 6am and 5pm``` this will just pull all the reminders on that day rather than limit it to that time period
-2. The filters are 'anded' together. I.e. the filters in the example above become `date is between today and next month` **and** `priority is high`.
-3. The ```date``` field has a special keyword. If you put:
+## Commands
 
-```yaml
-- date: daily note
+The plugin registers these commands:
+
+- **Open Apple Reminders**
+- **Open Apple Reminders in New Tab**
+- **Open Apple Reminders in New Window**
+- **Load Apple Reminders now**
+- **Full sync - Refresh lists from Reminders**
+
+## Settings
+
+### General
+
+- **Sync mode**: Calm, Balanced, or Live.
+- **Auto refresh interval**: how often Balanced/Live modes check for changes.
+- **Default open mode**: right sidebar, tab, or popout window.
+- **Plugin icon**: Obsidian icon or bundled Apple Reminders icon.
+- **Startup behavior**: deferred, manual, or immediate loading.
+
+### Appearance
+
+- **Default priority color mode**: preset priority colors or list accent color.
+- **List icon style**: regular or bold icons.
+
+### Sidebar
+
+- Show or hide list counts.
+- Show or hide zero counts.
+- Show or hide custom list icons.
+- Load list icons eagerly or lazily.
+
+### Drag and Drop
+
+- Choose the default drop format.
+- Choose embedded card style.
+- Use the drop picker when set to **Always Ask**.
+- Use Option-drop for plain text.
+
+### Linked Notes
+
+- Set a default linked-note folder.
+- Set per-list linked-note folders.
+- Choose linked-note header display: banner or card.
+
+### Note Sync
+
+- Choose sync direction:
+  - Bidirectional.
+  - Obsidian to Reminders only.
+  - Reminders to Obsidian only.
+- Choose what happens after completion:
+  - Keep linked note content.
+  - Remove completed linked items.
+
+### Connection to Apple Reminders
+
+- Automatic backend selection.
+- Native helper mode.
+- AppleScript mode.
+- Helper status and re-scan controls.
+- Helper cleanup controls when installed.
+
+### Performance and Cache
+
+- Disable cache.
+- Cache list metadata only.
+- Cache lists and reminder contents.
+- Choose list metadata refresh behavior.
+- Run full sync immediately.
+
+### Developer
+
+- Enable debug logs.
+- Enable performance measurements.
+- Delete/reset plugin data.
+
+## Native Helper
+
+The native helper is an optional Swift command-line tool that uses EventKit. It is usually faster than AppleScript for large reminder collections.
+
+The plugin searches for the helper in this order:
+
+```text
+<vault>/.obsidian/plugins/obsidian-apple-reminders-plugin/bin/ar-reminders-helper
+~/Library/Application Support/obsidian-apple-reminders-plugin/ar-reminders-helper
 ```
-The filter will be replaced by the Title of the Note. This has a caveat that if your Daily Note has an unusual Date Format (that can not be parsed by Chrono.js) this filter will not work and this might result in no reminders being displayed. (If you use this feature and this caveat occurs, please create an issue or comment on an existing one).
 
-# Additional Notes
+Install a prebuilt helper:
 
-The blocks sync every few minute. The sync time can be set in the plugin settings.
+1. Download `ar-reminders-helper` from [GitHub Releases](https://github.com/Niclassslua/obsidian-apple-reminders-plugin/releases).
+2. Place it in one of the supported helper locations.
+3. Make it executable:
 
-# Native Helper (optional, faster backend)
+   ```bash
+   chmod +x /path/to/ar-reminders-helper
+   ```
 
-By default the plugin uses AppleScript which can be slow (10-25 s) on large collections. You can optionally install a small Swift CLI tool that talks to Reminders directly via EventKit, reducing fetch times to under 2 seconds.
+Build the helper from source:
 
-**Reminder order in the sidebar:** The Reminders app can sort lists manually or by due date, priority, and so on. Apple’s EventKit APIs do not expose the exact same ordering as the Reminders window for every sort mode (especially manual drag-and-drop order). The native helper lists incomplete reminders in EventKit’s iteration order, which may differ from what you see in Reminders. After editing reminders outside Obsidian, use **Refresh** or **Full sync** so the plugin reloads data; with **full** cache mode, those actions bypass the cached reminder list for the current list so reordering and other edits are reflected.
+```bash
+bash build-native-helper.sh
+```
 
-**Quick install:**
+More detail is available in [NATIVE_HELPER.md](NATIVE_HELPER.md).
 
-1. Download the `ar-reminders-helper` binary from the [GitHub Releases](https://github.com/urishiraval/obsidian-apple-reminders-plugin/releases) page.
-2. Place it into `.obsidian/plugins/obsidian-apple-reminders-plugin/bin/` inside your vault (or into `~/Library/Application Support/obsidian-apple-reminders-plugin/`).
-3. Make it executable: `chmod +x <path>/ar-reminders-helper`
-4. In the plugin settings, the status should show "Installed". Set **Backend mode** to "Automatic" or "Native helper".
+## Local Data and Privacy
 
-**Removal:** You can remove the helper from the plugin settings (under **Cleanup**) or simply delete the binary file. The plugin falls back to AppleScript automatically.
+The plugin does not send reminder data to a server and does not include telemetry.
 
-For full details (building from source, troubleshooting, security) see [NATIVE_HELPER.md](NATIVE_HELPER.md).
+Local plugin files may include:
 
-# macOS Permissions & Automation
+- `data.json`: plugin settings.
+- `cache.json`: optional cache data.
+- `link-registry.json`: reminder-to-note links.
 
-This plugin uses AppleScript to talk to the Reminders app. macOS may ask you to grant permission for Obsidian to control Reminders.
+`cache.json` can contain reminder titles, notes, dates, and flags if full cache mode is enabled. It is stored unencrypted inside the vault. Use **Off** or **Lists only** cache mode if you do not want reminder contents stored in vault files.
 
-If you see an error like:
+The native helper reads Reminders through EventKit and writes nothing to disk.
 
-- `No permission to access Reminders. Check macOS Settings → Privacy & Security → Automation and allow Obsidian to control Reminders.`
+## Troubleshooting
 
-then:
+### Reminders Do Not Load
 
-1. Open **System Settings → Privacy & Security → Automation**.
-2. Find **Obsidian** in the list.
-3. Make sure **Reminders** is enabled for Obsidian.
-4. Restart Obsidian and try again.
+- Confirm Obsidian has macOS Reminders permission.
+- Confirm Obsidian has Automation permission for Reminders when using AppleScript.
+- Restart Obsidian after changing permissions.
+- Try **Full sync - Refresh lists from Reminders**.
+- Switch backend mode to AppleScript if the native helper is missing or failing.
 
-If you previously used another Apple Reminders plugin, the same Automation entry is reused. If things still seem stuck, try toggling the Obsidian → Reminders checkbox off and on again, then restart Obsidian.
+### Native Helper Is Not Detected
 
-# Objectives
+- Check that `ar-reminders-helper` exists in one of the supported locations.
+- Run `chmod +x` on the helper.
+- Re-scan helper status from settings.
+- Enable debug mode and check the developer console.
 
-To add to this list create a Feature Request in Issues and I'll be happy to add it to this list.
+### Drag and Drop Does Not Insert
 
-(In no particular order)
+- Make sure the target note is in source mode.
+- Avoid dropping inside fenced code blocks.
+- Avoid dropping inside Markdown tables.
+- Hold Option to test plain text insertion.
 
-- [x] Fetch data from Reminders.app for use in Obsidian
-  - [x] Figure out how to get data consistantly 
-    - using [AppleScript](https://developer.apple.com/library/archive/documentation/AppleScript/Conceptual/AppleScriptLangGuide/introduction/ASLR_intro.html), specifically using [this library](https://www.npmjs.com/package/node-osascript) to execute it for now, until and unless a more efficient way is found
-    
-- [ ] Display Data in Obsidian in a way that is most usable and uses Obsidian Constructs
-  - [x] Figure out how to best display Reminder data
-    - Using Svelte (like how the [obsidian-todoist-plugin](https://github.com/jamiebrynes7/obsidian-todoist-plugin) is doing it. Many Thanks!)
-  - [ ] Find a way to bring nested or 'indented' reminders into Obsidian (currently not supported in applescript)
-  - [ ] Make the Refresh Button work better (currently only refreshes the UI but not the Model, i.e. it doesn't pull from Apple)
-  - [ ] Filtering
-    - [x] Customize what a List Fetches
-    - [x] Filter by Date
-    - [ ] ~~Filter by Time~~
-      - This doesn't seem nessesary at the moment. However the status may change if enough people want the more fine grained control :)
-    - [x] Filter by Priority
-    - [ ] Filter by Location
-  - [x] Create Status Bar icon and messages to show when the plugin is doing whatever it's doing.
-  - [ ] Create an Interface that shows all the Lists in Obsidian at once
-  - [ ] ~~Create a 'Today' List (?? Is this redundant now that Filters are implemented?)~~
-  
-- [ ] Create a mechanism that allows for efficient editing of Reminders via Obsidian
-  - [x] Create Reminders through Obsidian
-  - [x] Mark Reminders as completed through Obsidian
-  - [ ] Due Date and Remind Me Date editing of reminders
-  - [ ] List Color editing
-  - [ ] Look into bringing the List 'emblems' into Obsidian
-  
-- [ ] Make this plugin as configurable as possible to allow for multiple use cases
-  - [x] Create a settings tab in the Obsidian Menu
-  - [x] Make sync time configurable
-  - [ ] Make UI more configurable (standardize class names and create a document for it)
-  - [x] Make sensible defaults
-    
-- [ ] Development Things
-  - [x] Create Documentation
-  - [ ] ~~Create Files for AppleScripts to allow for customization~~
+### Linked Notes Do Not Sync
 
-# Feedback
+- Check the **Sync direction** setting.
+- Confirm the note still contains a `reminder-id` comment or `apple-reminder` block.
+- Use the card refresh button or run full sync.
+- If the source reminder was deleted, resolve the orphan prompt.
 
-Any bugs or features/recommendations can be made by creating an Issue on this repo
+## Development
 
+Install dependencies:
 
+```bash
+pnpm install
+```
+
+Run development watchers:
+
+```bash
+npm run dev
+```
+
+Run tests:
+
+```bash
+npm test
+```
+
+Build:
+
+```bash
+npm run build
+```
+
+Prepare the deploy folder:
+
+```bash
+npm run deploy
+```
+
+Build the native helper:
+
+```bash
+bash build-native-helper.sh
+```
+
+## Release Artifacts
+
+A release should include:
+
+- `manifest.json`
+- `main.js`
+- `styles.css`
+- `icons/`
+- optional `bin/ar-reminders-helper`
+
+Generated files are ignored in Git and should be built for each release.
+
+## License
+
+GPL-3.0-only. See [LICENSE](LICENSE).
