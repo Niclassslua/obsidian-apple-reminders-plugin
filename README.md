@@ -1,5 +1,7 @@
 # Apple Reminders for Obsidian
 
+<img width="1807" height="1044" alt="Bildschirmfoto 2026-06-30 um 20 07 26" src="https://github.com/user-attachments/assets/2d1ed071-74ba-4c79-8e26-511e70022647" />
+
 Apple Reminders for Obsidian is a macOS desktop plugin for working with Apple Reminders directly inside your vault. It adds a dedicated Reminders view, lets you drag reminders into Markdown notes, creates linked reminder notes, and keeps completion state in sync between Obsidian and Apple Reminders.
 
 Everything runs locally on your Mac. The plugin uses AppleScript out of the box and can optionally use a native Swift helper for faster Reminders access.
